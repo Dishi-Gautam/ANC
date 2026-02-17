@@ -1,0 +1,216 @@
+.swipe-section {
+  padding: 80px 40px;
+  background-color: #f5f5f5;
+}
+
+.swipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.swipe-section h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000;
+}
+
+.swipe-controls {
+  display: flex;
+  gap: 12px;
+}
+
+.swipe-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.swipe-btn:hover {
+  background-color: #FF6B35;
+  border-color: #FF6B35;
+  color: #fff;
+}
+
+.swipe-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 8px;
+}
+
+.swipe-container::-webkit-scrollbar {
+  display: none;
+}
+
+.swipe-item {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  perspective: 1000px;
+}
+
+.card {
+  border-radius: 16px;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.card-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 0.6s ease;
+}
+
+.card:hover .card-image {
+  transform: scale(1.1) translateZ(0);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  padding: 28px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-type {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.card-category {
+  font-size: 12px;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-bottom {
+  margin-top: auto;
+}
+
+.card h3 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.card p {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  .swipe-section {
+    padding: 60px 32px;
+  }
+  
+  .swipe-section h2 {
+    font-size: 26px;
+  }
+  
+  .swipe-item {
+    flex: 0 0 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .swipe-section {
+    padding: 50px 20px;
+  }
+  
+  .swipe-section h2 {
+    font-size: 24px;
+  }
+  
+  .swipe-item {
+    flex: 0 0 280px;
+  }
+  
+  .card {
+    height: 380px;
+  }
+  
+  .card h3 {
+    font-size: 24px;
+  }
+  
+  .card p {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .swipe-section {
+    padding: 40px 16px;
+  }
+  
+  .swipe-section h2 {
+    font-size: 22px;
+  }
+  
+  .swipe-header {
+    margin-bottom: 24px;
+  }
+  
+  .swipe-btn {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .swipe-item {
+    flex: 0 0 260px;
+  }
+  
+  .card {
+    height: 340px;
+  }
+  
+  .card-content {
+    padding: 24px;
+  }
+  
+  .card h3 {
+    font-size: 22px;
+  }
+  
+  .card p {
+    font-size: 14px;
+  }
+  
+  .card-type {
+    font-size: 12px;
+  }
+}
